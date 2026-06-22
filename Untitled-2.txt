@@ -1,0 +1,158 @@
+Write a SQL query to select all employees whose salary is greater than $50,000 and work in the 'Sales' department, using the WHERE clause with AND operator.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee;
++--------+----------+---------+----------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary |
++--------+----------+---------+----------------+------------+
+|      1 | Rani     |      24 | IT             |   40000.00 |
+|      2 | Balu     |      51 | Manager        |   30000.00 |
+|      3 | Ashwin   |      35 | Finance        |   55000.00 |
+|      4 | Praveen  |      22 | IT             |   30000.00 |
+|      5 | shivani  |      33 | Testing        |   45000.00 |
+|      6 | Ayesha   |      20 | Engineering    |   35000.00 |
+|      7 | Madhuri  |      34 | Banking        |   50000.00 |
+|      8 | Vinay    |      30 | Marketing      |   25000.00 |
+|      9 | Shanthi  |      20 | Sales          |   55000.00 |
+|     10 | Chanti   |      30 | HR             |   30000.00 |
++--------+----------+---------+----------------+------------+
+
+10 rows in set (0.0015 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee
+                                          -> where emp_department='Sales' and emp_salary > 50000;
++--------+----------+---------+----------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary |
++--------+----------+---------+----------------+------------+
+|      9 | Shanthi  |      20 | Sales          |   55000.00 |
++--------+----------+---------+----------------+------------+
+
+
+
+
+2.Use the LIKE operator to find all employees whose names start with 'M' and display their            employee ID, name, and department.
+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee
+                                          -> where emp_name like 'M%';
++--------+----------+---------+----------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary |
++--------+----------+---------+----------------+------------+
+|      7 | Madhuri  |      34 | Banking        |   50000.00 |
++--------+----------+---------+----------------+------------+
+
+
+
+3.  Implement the IN operator to retrieve a list of employees who work in either the   'Marketing' or 'IT' departments.
+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee
+                                          -> where emp_department in('Marketing','IT');
++--------+----------+---------+----------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary |
++--------+----------+---------+----------------+------------+
+|      1 | Rani     |      24 | IT             |   40000.00 |
+|      4 | Praveen  |      22 | IT             |   30000.00 |
+|      8 | Vinay    |      30 | Marketing      |   25000.00 |
++--------+----------+---------+----------------+------------+
+
+
+
+4.Apply the BETWEEN operator to find all employees whose salaries fall within the range of 40,000 to 70,000.
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee
+                                          -> where emp_salary between 40000 and 70000;
++--------+----------+---------+----------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary |
++--------+----------+---------+----------------+------------+
+|      1 | Rani     |      24 | IT             |   40000.00 |
+|      3 | Ashwin   |      35 | Finance        |   55000.00 |
+|      5 | shivani  |      33 | Testing        |   45000.00 |
+|      7 | Madhuri  |      34 | Banking        |   50000.00 |
+|      9 | Shanthi  |      20 | Sales          |   55000.00 |
++--------+----------+---------+----------------+------------+
+
+
+
+5.Utilize the NOT operator to select all employees who do not work in the 'HR' department.
+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee where not emp_department = 'HR';
++--------+----------+---------+----------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary |
++--------+----------+---------+----------------+------------+
+|      1 | Rani     |      24 | IT             |   40000.00 |
+|      2 | Balu     |      51 | Manager        |   30000.00 |
+|      3 | Ashwin   |      35 | Finance        |   55000.00 |
+|      4 | Praveen  |      22 | IT             |   30000.00 |
+|      5 | shivani  |      33 | Testing        |   45000.00 |
+|      6 | Ayesha   |      20 | Engineering    |   35000.00 |
+|      7 | Madhuri  |      34 | Banking        |   50000.00 |
+|      8 | Vinay    |      30 | Marketing      |   25000.00 |
+|      9 | Shanthi  |      20 | Sales          |   55000.00 |
++--------+----------+---------+----------------+------------+
+
+
+
+6.Write a query using the EXISTS operator to find all departments that have at least one employee with a salary above $60,000.
+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select * from employee;
++--------+----------+---------+----------------+------------+
+| emp_id | emp_name | emp_age | emp_department | emp_salary |
++--------+----------+---------+----------------+------------+
+|      1 | Rani     |      24 | IT             |   40000.00 |
+|      2 | Balu     |      51 | Manager        |   30000.00 |
+|      3 | Ashwin   |      35 | Finance        |   55000.00 |
+|      4 | Praveen  |      22 | IT             |   30000.00 |
+|      5 | shivani  |      33 | Testing        |   45000.00 |
+|      6 | Ayesha   |      20 | Engineering    |   35000.00 |
+|      7 | Madhuri  |      34 | Banking        |   50000.00 |
+|      8 | Vinay    |      30 | Marketing      |   25000.00 |
+|      9 | Shanthi  |      20 | Sales          |   55000.00 |
+|     10 | Chanti   |      30 | HR             |   30000.00 |
++--------+----------+---------+----------------+------------+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select distinct emp_department from employee
+                                          -> where exists(select * from employee
+                                          -> where emp_department = emp_department and emp_salary > 60000);
+
+Empty set (0.0473 sec)
+
+
+
+7.Use the ANY and ALL operators to compare salaries of employees in different departments.
+
+
+
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_name ,emp_salary,emp_department from employee
+                                          -> where emp_salary > any(
+                                          -> select emp_salary from employee where emp_department = 'IT');
++----------+------------+----------------+
+| emp_name | emp_salary | emp_department |
++----------+------------+----------------+
+| Rani     |   40000.00 | IT             |
+| Ashwin   |   55000.00 | Finance        |
+| shivani  |   45000.00 | Testing        |
+| Ayesha   |   35000.00 | Engineering    |
+| Madhuri  |   50000.00 | Banking        |
+| Shanthi  |   55000.00 | Sales          |
++----------+------------+----------------+
+6 rows in set (0.0473 sec)
+ MySQL  localhost:33060+ ssl  my_data  SQL > select emp_name ,emp_salary,emp_department from employee where emp_salary > all( select emp_salary from employee where emp_department = 'IT');
++----------+------------+----------------+
+| emp_name | emp_salary | emp_department |
++----------+------------+----------------+
+| Ashwin   |   55000.00 | Finance        |
+| shivani  |   45000.00 | Testing        |
+| Madhuri  |   50000.00 | Banking        |
+| Shanthi  |   55000.00 | Sales          |
++----------+------------+----------------+
+4 rows in set (0.0017 sec)
+
+
